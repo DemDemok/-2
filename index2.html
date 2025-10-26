@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Фирма «Пример»</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f5f5f5;
+        color: #333;
+    }
+
+    header {
+        background-color: #004080;
+        color: #fff;
+        padding: 10px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    header .logo img {
+        height: 50px;
+        margin-right: 10px;
+    }
+
+    header h1 {
+        font-size: 24px;
+        margin: 0;
+        display: inline-block;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        margin: 0;
+        padding: 0;
+    }
+
+    nav ul li {
+        margin-left: 20px;
+    }
+
+    nav ul li a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    nav ul li a:hover {
+        text-decoration: underline;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    section {
+        display: none; /* Все страницы скрыты по умолчанию */
+        padding: 40px 0;
+    }
+
+    section.active {
+        display: block; /* Показываем активную страницу */
+    }
+
+    h2 {
+        color: #004080;
+    }
+
+    footer {
+        background-color: #004080;
+        color: #fff;
+        text-align: center;
+        padding: 10px 0;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+
+    table, th, td {
+        border: 1px solid #004080;
+    }
+
+    th, td {
+        padding: 10px;
+        text-align: left;
+    }
+
+    th {
+        background-color: #cce0ff;
+    }
+
+    .staff-member {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .staff-member img {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        margin-right: 15px;
+        object-fit: cover;
+    }
+
+    .news-item {
+        margin-bottom: 20px;
+    }
+
+    .news-item h3 {
+        margin: 0 0 5px 0;
+    }
+
+    .news-item p {
+        margin: 0;
+    }
+
+    form input, form textarea {
+        width: 100%;
+        padding: 8px;
+        box-sizing: border-box;
+    }
+
+    form button {
+        padding: 10px 20px;
+        background-color: #004080;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+    }
+
+    form button:hover {
+        background-color: #003060;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <img src="https://avatars.githubusercontent.com/u/110373902?s=200&v=4" alt="Логотип фирмы">
+        <h1>Фирма «Пример»</h1>
+    </div>
+    <nav>
+        <ul>
+            <li><a onclick="showPage('home')">Главная</a></li>
+            <li><a onclick="showPage('services')">Услуги и цены</a></li>
+            <li><a onclick="showPage('staff')">Сотрудники</a></li>
+            <li><a onclick="showPage('news')">Новости</a></li>
+            <li><a onclick="showPage('contacts')">Контакты</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <section id="home" class="active">
+        <h2>Добро пожаловать в нашу фирму!</h2>
+        <p>Мы предоставляем качественные услуги в различных сферах. Наша цель — сделать вашу жизнь проще и удобнее. Ознакомьтесь с нашими услугами, командой и последними новостями!</p>
+        <img src="https://avatars.githubusercontent.com/u/110373902?s=200&v=4" alt="Баннер фирмы" style="width:100%; margin-top:20px;">
+    </section>
+
+    <section id="services">
+        <h2>Наши услуги и цены</h2>
+        <table>
+            <tr>
+                <th>Услуга</th>
+                <th>Описание</th>
+                <th>Цена</th>
+            </tr>
+            <tr>
+                <td>Консультация</td>
+                <td>Профессиональная консультация по вопросам бизнеса</td>
+<td>1000 ₽</td>
+            </tr>
+            <tr>
+                <td>Обслуживание</td>
+                <td>Техническое и административное сопровождение</td>
+                <td>1500 ₽</td>
+            </tr>
+            <tr>
+                <td>Разработка проекта</td>
+                <td>Создание индивидуальных решений под клиента</td>
+                <td>5000 ₽</td>
+            </tr>
+        </table>
+    </section>
+
+    <section id="staff">
+        <h2>Наши сотрудники</h2>
+        <div class="staff-member">
+            <img src="https://via.placeholder.com/100" alt="Иван Иванов">
+            <div>
+                <strong>Иван Иванов</strong><br>Генеральный директор
+            </div>
+        </div>
+        <div class="staff-member">
+            <img src="https://via.placeholder.com/100" alt="Мария Петрова">
+            <div>
+                <strong>Мария Петрова</strong><br>Менеджер проектов
+            </div>
+        </div>
+        <div class="staff-member">
+            <img src="https://via.placeholder.com/100" alt="Алексей Сидоров">
+            <div>
+                <strong>Алексей Сидоров</strong><br>Специалист по поддержке
+            </div>
+        </div>
+    </section>
+
+    <section id="news">
+        <h2>Новости фирмы</h2>
+        <div class="news-item">
+            <h3>26 октября 2025</h3>
+            <p>Наша фирма запустила новый сервис для клиентов.</p>
+        </div>
+        <div class="news-item">
+            <h3>15 октября 2025</h3>
+            <p>Мы расширили штат сотрудников для более качественного обслуживания.</p>
+        </div>
+        <div class="news-item">
+            <h3>1 октября 2025</h3>
+            <p>Проведен успешный проект для крупного заказчика.</p>
+        </div>
+    </section>
+
+    <section id="contacts">
+        <h2>Контактная информация</h2>
+        <p>Адрес: г. Москва, ул. Примерная, д. 1</p>
+        <p>Телефон: +7 (495) 123-45-67</p>
+        <p>Email: info@example.com</p>
+        <p>Вы можете написать нам через форму ниже:</p>
+        <form>
+            <label>Имя:<br><input type="text" name="name" required></label><br><br>
+            <label>Email:<br><input type="email" name="email" required></label><br><br>
+            <label>Сообщение:<br><textarea name="message" rows="5" required></textarea></label><br><br>
+            <button type="submit">Отправить</button>
+        </form>
+    </section>
+</main>
+
+<footer>
+    &copy; 2025 Фирма «Пример». Все права защищены.
+</footer>
+
+<script>
+    function showPage(pageId) {
+        const pages = document.querySelectorAll('main section');
+        pages.forEach(section => {
+            section.classList.remove('active');
+        });
+        document.getElementById(pageId).classList.add('active');
+    }
+</script>
+
+</body>
+</html>
